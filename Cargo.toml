@@ -1,0 +1,55 @@
+[package]
+name = "laravel-rust-disposable-email"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+authors = ["Er Amiit Gupta <info.eramitgupta@gmail.com>"]
+description = "Detect and block disposable email addresses in Laravel for Rust applications"
+license = "MIT"
+repository = "https://github.com/eramitgupta/laravel-rust-disposable-email"
+homepage = "https://erag.in/laravel-disposable-email/"
+documentation = "https://docs.rs/laravel-rust-disposable-email"
+readme = "README.md"
+keywords = ["laravel", "disposable-email", "email", "validation", "blocklist"]
+categories = ["email", "web-programming"]
+include = [
+    "/src/",
+    "/tests/",
+    "/build.rs",
+    "/docs/",
+    "/stubs/",
+    "/README.md",
+    "/LICENSE.md",
+    "/CHANGELOG.md",
+    "/CONTRIBUTING.md",
+    "/SECURITY.md",
+    "/Cargo.lock",
+]
+
+[lib]
+name = "erag_disposable"
+
+[dependencies]
+laravel-rust = { version = "0.1", default-features = false }
+futures-util = "0.3"
+indexmap = { version = "2", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+
+[dev-dependencies]
+laravel-rust = { version = "0.1", default-features = false, features = ["inertia"] }
+tempfile = "3"
+tracing = "0.1"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+
+[profile.release]
+lto = "thin"
+strip = true

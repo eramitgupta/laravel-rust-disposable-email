@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Missing or wrongly listed domain
+    url: https://github.com/eramitgupta/disposable-email/issues
+    about: Report domains in the blocklist repository, which this crate embeds and syncs from.
+  - name: Security vulnerability
+    url: https://github.com/eramitgupta/laravel-rust-disposable-email/security/policy
+    about: Report vulnerabilities privately, not in public issues.
