@@ -15,17 +15,32 @@ Missing or wrongly listed domains belong in the [Disposable Email Blocklist](htt
 
 2. Install the stable Rust toolchain. `rust-toolchain.toml` selects it, with `rustfmt` and `clippy`.
 
-3. Make your change, then run the checks in [docs/testing.md](docs/testing.md). CI runs the same commands.
+3. Make your change, then run the checks. CI runs the same commands:
+
+   ```sh
+   cargo fmt --all -- --check
+   cargo clippy --locked --all-targets --all-features -- -D warnings
+   cargo test --locked --all-targets --all-features
+   cargo test --locked --doc --all-features
+   cargo publish --dry-run --locked
+   ```
 
 ## Pull request guidelines
 
 - Keep changes focused on one issue or improvement.
 - Add a regression test for a bug fix, and tests for new behavior.
 - Keep the PHP package's behavior unless the change is a deliberate, documented difference.
-- Update the README and `docs/` when you change the public API. Show only code a reader pastes, with no hidden `#` lines: `tests/doc_examples.rs` compiles every Rust example in `docs/`, and rustdoc tests the README's. A word after `rust` on the opening fence, such as `async`, picks the wrapper; `build.rs` lists them.
+- Update the README when you change the public API. Its code runs as doctests, so show only code a reader pastes, with no hidden `#` lines.
 - Add an entry to `CHANGELOG.md` under "Unreleased".
 - Follow the [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/). Public types implement `Debug`, and expected failures return errors instead of panicking.
 - Keep `Cargo.lock` committed so CI is reproducible.
+
+## Documentation
+
+The guides live on the website, at [erag.in/laravel-rust-disposable-email](https://erag.in/laravel-rust-disposable-email/), in the `laravel-rust-disposable-email` folder of the [erag.in repository](https://github.com/eramitgupta/erag). This repository has no `docs/` folder.
+
+- A change to the configuration, the validation rule, the commands or the public API needs a matching update to the guides in the erag.in repository. Open that pull request alongside this one.
+- `tests/guide_examples.rs` holds every code example from the guides and runs them. When you change an example on the website, change it there too, and the other way round.
 
 ## Updating the built-in list
 

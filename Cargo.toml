@@ -7,7 +7,7 @@ authors = ["Er Amiit Gupta <info.eramitgupta@gmail.com>"]
 description = "Detect and block disposable email addresses in Laravel for Rust applications"
 license = "MIT"
 repository = "https://github.com/eramitgupta/laravel-rust-disposable-email"
-homepage = "https://erag.in/laravel-disposable-email/"
+homepage = "https://erag.in/laravel-rust-disposable-email/"
 documentation = "https://docs.rs/laravel-rust-disposable-email"
 readme = "README.md"
 keywords = ["laravel", "disposable-email", "email", "validation", "blocklist"]
@@ -15,8 +15,6 @@ categories = ["email", "web-programming"]
 include = [
     "/src/",
     "/tests/",
-    "/build.rs",
-    "/docs/",
     "/stubs/",
     "/README.md",
     "/LICENSE.md",
@@ -38,7 +36,7 @@ serde_json = "1"
 url = "2"
 
 [dev-dependencies]
-laravel-rust = { version = "0.1", default-features = false, features = ["inertia"] }
+laravel-rust = { version = "0.1", default-features = false, features = ["inertia", "database-sqlite"] }
 tempfile = "3"
 tracing = "0.1"
 

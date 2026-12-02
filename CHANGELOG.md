@@ -4,6 +4,10 @@ All notable changes to `laravel-rust-disposable-email` will be documented in thi
 
 ## Unreleased
 
+### Documentation
+
+- The documentation moved to [erag.in/laravel-rust-disposable-email](https://erag.in/laravel-rust-disposable-email/). The `docs/` folder and `build.rs` left the repository and the crate, and `tests/guide_examples.rs` now runs the guides' code examples. No code changes.
+
 ### Added
 
 - Port of [`erag/laravel-disposable-email`](https://github.com/eramitgupta/laravel-disposable-email) to Laravel for Rust (`laravel-rust` 0.1), with the PHP package's layout: `Checker`, `Domain`, `Matcher`, `ResponseParser`, `SourceMap`, `Email`, `Cache`, `Stats`, `UrlList`, `DisposableEmailResult`, `DisposableEmailRule` and the `Disposable` facade.

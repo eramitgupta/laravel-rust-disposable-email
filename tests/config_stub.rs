@@ -62,14 +62,3 @@ async fn the_stub_loads_as_the_application_s_config_file(app: Application) {
         .expect("row");
     assert!(row.contains('2'), "{row}");
 }
-
-#[laravel::test]
-fn the_configuration_guide_shows_the_stub_as_it_is() {
-    let stub = include_str!("../stubs/disposable_email.rs");
-    let guide = include_str!("../docs/configuration.md");
-
-    assert!(
-        guide.contains(stub.trim()),
-        "docs/configuration.md must show stubs/disposable_email.rs unchanged"
-    );
-}
