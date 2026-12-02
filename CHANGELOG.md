@@ -4,9 +4,13 @@ All notable changes to `laravel-rust-disposable-email` will be documented in thi
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-03
+
 ### Documentation
 
 - The documentation moved to [erag.in/laravel-rust-disposable-email](https://erag.in/laravel-rust-disposable-email/). The `docs/` folder and `build.rs` left the repository and the crate, and `tests/guide_examples.rs` now runs the guides' code examples. No code changes.
+
+## 0.1.0 - 2026-12-01
 
 ### Added
 
