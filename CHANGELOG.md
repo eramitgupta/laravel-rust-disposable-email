@@ -2,7 +2,7 @@
 
 All notable changes to `laravel-rust-disposable-email` will be documented in this file.
 
-## Unreleased
+## 0.4.0 - 2026-12-17
 
 ### Changed
 
