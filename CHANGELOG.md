@@ -4,6 +4,15 @@ All notable changes to `laravel-rust-disposable-email` will be documented in thi
 
 ## Unreleased
 
+### Changed
+
+- Version 0.4 requires Laravel for Rust 0.4. The disposable email rule now reads input through the framework's `InputValue` accessors and keeps the same validation behaviour. Applications on Laravel for Rust 0.3 should stay on the 0.3 release of this package.
+
+### Upgrading
+
+1. Follow the [Laravel for Rust upgrade guide](https://github.com/laravel/rust-framework/blob/0.x/docs/upgrade.md) to update your application to `laravel-rust` 0.4.
+2. Run `cargo add laravel-rust-disposable-email@0.4`. Your existing configuration and domain lists continue to work.
+
 ## 0.3.0 - 2026-12-10
 
 ### Changed

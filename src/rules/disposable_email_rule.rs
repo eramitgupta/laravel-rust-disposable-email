@@ -160,10 +160,36 @@ impl ValidationRule for DisposableEmailRule {
 
 /// The value as a string: text as it is, a number written out, `true` as `1`, anything else empty.
 fn value_string(value: Option<&InputValue>) -> String {
-    match value {
-        Some(InputValue::String(value)) => value.clone(),
-        Some(InputValue::Number(number)) => number.to_string(),
-        Some(InputValue::Bool(true)) => "1".to_owned(),
-        _ => String::new(),
+    if let Some(text) = value.and_then(InputValue::as_str) {
+        text.to_owned()
+    } else if let Some(number) = value.and_then(InputValue::as_number) {
+        number.to_string()
+    } else if value.and_then(InputValue::as_bool) == Some(true) {
+        "1".to_owned()
+    } else {
+        String::new()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{InputValue, value_string};
+    use serde_json::json;
+
+    #[test]
+    fn converts_validation_input_like_the_php_rule() {
+        for (input, expected) in [
+            (json!("user@example.com"), "user@example.com"),
+            (json!(123), "123"),
+            (json!(true), "1"),
+            (json!(false), ""),
+            (json!(null), ""),
+            (json!(["user@example.com"]), ""),
+            (json!({"email": "user@example.com"}), ""),
+        ] {
+            let value = InputValue::from(input);
+            assert_eq!(value_string(Some(&value)), expected, "{value:?}");
+        }
+        assert_eq!(value_string(None), "");
     }
 }

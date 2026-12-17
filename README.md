@@ -24,7 +24,7 @@ Detect and block temporary, disposable and throwaway email addresses. The crate 
 ## Requirements
 
 - Rust 1.99 or newer
-- A Laravel for Rust application on `laravel-rust` 0.3
+- A Laravel for Rust application on `laravel-rust` 0.4
 
 ## Installation
 
