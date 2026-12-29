@@ -4,7 +4,7 @@ All notable changes to `laravel-rust-disposable-email` will be documented in thi
 
 ## Unreleased
 
-## 0.7.0 - 2026-12-29
+## 0.5.0 - 2026-12-29
 
 ### Changed
 
@@ -13,7 +13,7 @@ All notable changes to `laravel-rust-disposable-email` will be documented in thi
 ### Upgrading
 
 1. Upgrade your application to `laravel-rust` 0.7 first, with the [Laravel for Rust upgrade guide](https://github.com/laravel/rust-framework/blob/0.x/docs/upgrade.md).
-2. Change the package's version in `Cargo.toml` to `"0.7"`, or run `cargo add laravel-rust-disposable-email@0.7`. No code, configuration or list file changes are needed.
+2. Change the package's version in `Cargo.toml` to `"0.5"`, or run `cargo add laravel-rust-disposable-email@0.5`. No code, configuration or list file changes are needed.
 
 ## 0.4.0 - 2026-12-17
 
