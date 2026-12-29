@@ -2,6 +2,16 @@
 
 All notable changes to `laravel-rust-disposable-email` will be documented in this file.
 
+## Unreleased
+
+### Changed
+
+- **Breaking:** requires Laravel for Rust 0.7 (`laravel-rust` 0.7). Applications still on `laravel-rust` 0.4 keep using 0.4.0. The package's API, configuration and behaviour are unchanged: none of the breaking changes in 0.5, 0.6 and 0.7 touch the APIs it uses.
+
+### Upgrading
+
+1. Upgrade your application to `laravel-rust` 0.7 first, with the [Laravel for Rust upgrade guide](https://github.com/laravel/rust-framework/blob/0.x/docs/upgrade.md). No code, configuration or list file changes are needed.
+
 ## 0.4.0 - 2026-12-17
 
 ### Changed
